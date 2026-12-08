@@ -407,3 +407,1836 @@ footer { text-align: center; color: var(--muted); padding: 30px 20px 44px; font-
     width: 100%;
   }
 }
+
+/* =====================================================================
+   Embedded Verdant forest. Everything below stays inside .verdant-world.
+   The existing portfolio and YouBike rules above are unchanged.
+   ===================================================================== */
+.forest-section {
+  scroll-margin-top: 90px;
+}
+.forest-section .section-desc {
+  max-width: 800px;
+}
+.forest-controls-hint {
+  margin: 16px 4px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.forest-controls-hint kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+}
+/* Undo page-level resets only where the original forest needs them. */
+.verdant-world {
+  line-height: normal;
+  text-align: left;
+}
+.verdant-world :where(header, section) {
+  padding: 0;
+  background: none;
+  border: 0;
+  backdrop-filter: none;
+}
+.verdant-world :where(h1, h2, h3, p) {
+  letter-spacing: normal;
+  line-height: normal;
+}
+.verdant-world .eyebrow {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+.verdant-world dialog {
+  margin: auto;
+}
+.verdant-world button {
+  padding: 0;
+}
+
+.verdant-world {
+  --verdant-ink: #304d43;
+  --verdant-muted: #7b8e80;
+  --verdant-green: #3c6855;
+  --verdant-green-soft: #e3eadb;
+  --verdant-paper: #fcfdf5;
+  --verdant-line: rgba(63,91,68,.12);
+  --verdant-shadow: 0 12px 45px rgba(55,82,64,.07);
+  font-family: Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  color: var(--verdant-ink);
+  color-scheme: light;
+}
+.verdant-world * {
+  box-sizing: border-box;
+}
+.verdant-world {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #cbded2;
+}
+.verdant-world {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+.verdant-world button,
+.verdant-world input {
+  font: inherit;
+}
+.verdant-world button {
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.verdant-world button:focus-visible,
+.verdant-world a:focus-visible,
+.verdant-world input:focus-visible {
+  outline: 3px solid #daaa63;
+  outline-offset: 4px;
+}
+.verdant-world button:disabled {
+  cursor: default;
+  opacity: .5;
+}
+.verdant-world button,
+.verdant-world a,
+.verdant-world input {
+  -webkit-tap-highlight-color: transparent;
+}
+.verdant-world svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.verdant-world button svg {
+  pointer-events: none;
+}
+.verdant-world kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 23px;
+  padding: 0 5px;
+  font: 500 11px/1 inherit;
+  border: 1px solid #d7dfd0;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: rgba(255,255,250,.7);
+  color: #4b6658;
+}
+.verdant-world .icon-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.verdant-world .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip: rect(0,0,0,0);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.verdant-world [hidden] {
+  display: none !important;
+}
+.verdant-world #verdant-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: 0;
+  cursor: grab;
+}
+.verdant-world #verdant-scene:active {
+  cursor: grabbing;
+}
+.verdant-world .scene-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg,rgba(244,247,232,.26),transparent 24%,transparent 76%,rgba(237,243,226,.12));
+}
+.verdant-world .topbar {
+  position: absolute;
+  z-index: 20;
+  top: 22px;
+  left: 30px;
+  right: 30px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.verdant-world .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--verdant-ink);
+}
+.verdant-world .brand-mark {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: #3f6956;
+  color: #f1f1d9;
+  border-radius: 15px 15px 15px 5px;
+  box-shadow: 0 5px 18px #44664918;
+}
+.verdant-world .brand-mark svg {
+  width: 27px;
+  height: 27px;
+}
+.verdant-world .brand-text strong {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 25px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+.verdant-world .brand-text strong span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.verdant-world .brand-text small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+  color: #687f6f;
+}
+.verdant-world .camera-tabs {
+  display: flex;
+  padding: 5px;
+  gap: 3px;
+  border: 1px solid rgba(255,255,246,.7);
+  background: rgba(250,251,241,.72);
+  backdrop-filter: blur(20px);
+  border-radius: 15px;
+  box-shadow: var(--verdant-shadow);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.verdant-world .camera-tabs button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+  transition: background .2s,color .2s;
+}
+.verdant-world .camera-tabs button svg {
+  width: 17px;
+  height: 17px;
+}
+.verdant-world .camera-tabs button.active {
+  background: #3e6653;
+  color: #fbfbea;
+  box-shadow: 0 3px 7px #385c5020;
+}
+.verdant-world .camera-tabs button:not(.active):hover {
+  background: #e9eddf;
+}
+.verdant-world .header-tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.verdant-world .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  transition: background .2s;
+}
+.verdant-world .icon-button:hover {
+  background: #d9e3d177;
+}
+.verdant-world .header-tools>.icon-button {
+  background: rgba(249,251,240,.65);
+  border: 1px solid rgba(255,255,249,.6);
+}
+.verdant-world .header-tools>.icon-button:hover {
+  background: #fffff2;
+}
+.verdant-world .icon-button svg {
+  width: 18px;
+  height: 18px;
+}
+.verdant-world .live-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  letter-spacing: .5px;
+  margin-right: 10px;
+}
+.verdant-world .live-dot,
+.verdant-world .tiny-dot {
+  height: 6px;
+  width: 6px;
+  background: #6f946f;
+  border-radius: 50%;
+  display: inline-block;
+}
+.verdant-world .live-dot {
+  box-shadow: 0 0 0 4px #6f946f16;
+}
+.verdant-world .intro {
+  position: absolute;
+  top: 136px;
+  left: 40px;
+  pointer-events: none;
+}
+.verdant-world .eyebrow {
+  font-size: 9px;
+  letter-spacing: 2.3px;
+  font-weight: 500;
+  color: #7f917b;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.verdant-world .eyebrow .line {
+  width: 22px;
+  height: 1px;
+  background: #809576;
+}
+.verdant-world .intro h3 {
+  font-size: 31px;
+  line-height: 1.65;
+  letter-spacing: 3px;
+  font-weight: 500;
+  margin: 18px 0 10px;
+}
+.verdant-world .intro p {
+  color: #7b907e;
+  font-size: 11px;
+  letter-spacing: .8px;
+}
+.verdant-world .place-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 21px;
+  color: #6e846c;
+}
+.verdant-world .place-tag svg {
+  width: 15px;
+  height: 15px;
+}
+.verdant-world .place-tag span {
+  margin: 0 2px;
+  color: #98a793;
+}
+.verdant-world .glass {
+  background: rgba(250,252,242,.89);
+  border: 1px solid rgba(255,255,250,.86);
+  box-shadow: var(--verdant-shadow);
+  backdrop-filter: blur(20px);
+  border-radius: 18px;
+}
+.verdant-world .residents {
+  position: absolute;
+  right: 30px;
+  top: 118px;
+  width: 218px;
+  padding: 19px;
+}
+.verdant-world .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+.verdant-world .count {
+  font: 11px/1 monospace;
+  color: #91a18a;
+  background: #e9eedf;
+  border-radius: 5px;
+  padding: 4px 6px;
+}
+.verdant-world .resident {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 0 4px;
+}
+.verdant-world .resident+.resident {
+  padding-top: 14px;
+}
+.verdant-world .resident>span:nth-child(2) {
+  flex: 1;
+}
+.verdant-world .resident strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.verdant-world .resident small {
+  font-size: 9px;
+  color: #92a08e;
+  letter-spacing: .5px;
+}
+.verdant-world .resident>svg {
+  width: 16px;
+  height: 16px;
+  color: #8da58c;
+  transition: transform .2s;
+}
+.verdant-world .resident:hover>svg {
+  transform: translateY(-3px);
+  color: #3c6855;
+}
+.verdant-world .resident-hint {
+  font-size: 9px;
+  color: #90a08c;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 17px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--verdant-line);
+}
+.verdant-world .tiny-dot {
+  width: 4px;
+  height: 4px;
+  background: #a9b99a;
+}
+.verdant-world .avatar {
+  display: inline-grid;
+  place-items: center;
+  background: #e4ead8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.verdant-world .avatar svg,
+.verdant-world .mini-avatar svg {
+  width: 100%;
+  height: 100%;
+  stroke: none;
+}
+.verdant-world .avatar.small {
+  width: 39px;
+  height: 43px;
+}
+.verdant-world .avatar.large {
+  width: 66px;
+  height: 74px;
+  border-radius: 17px;
+  flex-shrink: 0;
+}
+.verdant-world .avatar.blue {
+  background: #dfe9e6;
+}
+.verdant-world .dialogue {
+  position: absolute;
+  z-index: 24;
+  right: 30px;
+  top: 108px;
+  width: 320px;
+  padding: 18px 21px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 172px);
+  animation: verdant-panel-in .25s ease;
+}
+.verdant-world .dialogue-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.verdant-world .dialogue-top .eyebrow {
+  font-size: 8px;
+  letter-spacing: 1.7px;
+}
+.verdant-world .dialogue-top .icon-button {
+  width: 27px;
+  height: 27px;
+  margin-right: -8px;
+}
+.verdant-world .profile {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.verdant-world .profile h2 {
+  margin: 0 0 5px;
+  font-size: 23px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+.verdant-world .profile p {
+  font-size: 11px;
+  color: var(--verdant-muted);
+  margin: 0 0 9px;
+  letter-spacing: .6px;
+}
+.verdant-world .online {
+  font-size: 9px;
+  color: #8fa08a;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.verdant-world .online>span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #91ad76;
+}
+.verdant-world .dialogue-divider {
+  height: 1px;
+  background: var(--verdant-line);
+  margin: 19px 0 15px;
+  flex-shrink: 0;
+}
+.verdant-world .chat-log {
+  overflow: auto;
+  min-height: 90px;
+  max-height: 220px;
+  padding-right: 5px;
+  scrollbar-width: thin;
+  scrollbar-color: #c9d4bf transparent;
+}
+.verdant-world .chat-bubble {
+  font-size: 12px;
+  line-height: 1.95;
+  padding: 12px 14px;
+  background: #e9eedf;
+  border-radius: 3px 14px 14px 14px;
+  margin-bottom: 11px;
+  overflow-wrap: anywhere;
+}
+.verdant-world .chat-bubble.user {
+  background: #456d59;
+  color: #f6f8e9;
+  border-radius: 14px 3px 14px 14px;
+  margin-left: 25px;
+}
+.verdant-world .chat-sender {
+  font-size: 9px;
+  letter-spacing: .7px;
+  color: #8c9e86;
+  margin: 1px 0 5px;
+}
+.verdant-world .chat-sender.user {
+  text-align: right;
+}
+.verdant-world .chat-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+}
+.verdant-world .chat-options button {
+  font-size: 10px;
+  background: #fafcf3;
+  border: 1px solid #d9e2d1;
+  padding: 7px 9px;
+  border-radius: 7px;
+  text-align: left;
+  transition: background .2s;
+}
+.verdant-world .chat-options button:hover {
+  background: #e3ead8;
+}
+.verdant-world #verdant-chat-form {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d7e1ce;
+  border-radius: 11px;
+  padding: 5px 5px 5px 12px;
+  background: #fffef6;
+  flex-shrink: 0;
+}
+.verdant-world #verdant-chat-input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: none;
+  outline: none;
+  font-size: 11px;
+  color: var(--verdant-ink);
+  height: 32px;
+}
+.verdant-world #verdant-chat-input::placeholder {
+  color: #a0af95;
+}
+.verdant-world #verdant-chat-input:focus-visible {
+  outline: none;
+}
+.verdant-world #verdant-chat-form:focus-within {
+  border-color: #7fa479;
+  box-shadow: 0 0 0 2px #8eaf7f22;
+}
+.verdant-world #verdant-send-message {
+  background: #456d59;
+  color: white;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.verdant-world #verdant-send-message svg {
+  width: 15px;
+  height: 15px;
+}
+.verdant-world .dialogue-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  color: #a1ad97;
+  font-size: 8px;
+}
+.verdant-world .dialogue-footer button {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9px;
+  color: #728d70;
+  padding: 0;
+}
+.verdant-world .dialogue-footer svg {
+  width: 12px;
+  height: 12px;
+}
+.verdant-world .controls-card {
+  position: absolute;
+  left: 30px;
+  bottom: 49px;
+  width: 220px;
+  padding: 18px 18px 15px;
+}
+.verdant-world .controls-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.verdant-world .mini-avatar {
+  width: 32px;
+  height: 36px;
+  border-radius: 10px;
+  background: #eadbbd;
+  overflow: hidden;
+  display: block;
+}
+.verdant-world .controls-header strong {
+  font-size: 11px;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 4px;
+}
+.verdant-world .controls-header small {
+  font-size: 8px;
+  letter-spacing: .5px;
+  color: #94a08c;
+}
+.verdant-world .you-tag {
+  font: 8px/1 monospace;
+  color: #a8956b;
+  background: #f0ebd9;
+  padding: 4px 5px;
+  border-radius: 4px;
+  margin-left: auto;
+}
+.verdant-world .keyboard-guide {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 16px 0 13px;
+}
+.verdant-world .wasd {
+  text-align: center;
+  white-space: nowrap;
+}
+.verdant-world .wasd>kbd {
+  margin-bottom: 4px;
+}
+.verdant-world .wasd>div {
+  display: flex;
+  gap: 4px;
+}
+.verdant-world .wasd kbd {
+  width: 25px;
+  height: 25px;
+  border-radius: 6px;
+  font-size: 11px;
+  background: #f8f9ef;
+}
+.verdant-world .keyboard-caption strong {
+  font-size: 10px;
+  font-weight: 400;
+  display: block;
+  margin-bottom: 8px;
+}
+.verdant-world .keyboard-caption span {
+  font-size: 9px;
+  color: #8c9d84;
+}
+.verdant-world .keyboard-caption kbd {
+  height: 18px;
+  min-width: 26px;
+  padding: 0 3px;
+  font-size: 8px;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+.verdant-world .control-lines {
+  border-top: 1px solid var(--verdant-line);
+  padding-top: 12px;
+  color: #93a18a;
+  font-size: 9px;
+}
+.verdant-world .control-lines>div {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.verdant-world .control-lines>div:last-child {
+  margin: 0;
+}
+.verdant-world .control-lines svg {
+  width: 13px;
+  height: 13px;
+}
+.verdant-world .control-lines kbd {
+  font-size: 8px;
+  height: 17px;
+  min-width: 18px;
+  border-radius: 4px;
+  padding: 1px 3px;
+}
+.verdant-world .control-lines>div>kbd:nth-child(3) {
+  margin-left: 8px;
+}
+.verdant-world .time-card {
+  position: absolute;
+  z-index: 21;
+  left: 50%;
+  bottom: 49px;
+  transform: translateX(-50%);
+  width: 394px;
+  padding: 17px 19px 12px;
+}
+.verdant-world .time-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.verdant-world .time-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+.verdant-world .time-title svg {
+  width: 16px;
+  height: 16px;
+  color: #b3a16b;
+}
+.verdant-world .time-title strong {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: .5px;
+  font-variant-numeric: tabular-nums;
+  margin-left: 4px;
+  color: #53684f;
+}
+.verdant-world .auto-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  padding: 2px 0;
+  color: #91a185;
+  white-space: nowrap;
+}
+.verdant-world .toggle-track {
+  width: 25px;
+  height: 14px;
+  background: #a3b790;
+  border-radius: 8px;
+  position: relative;
+  transition: background .2s;
+}
+.verdant-world .toggle-track>span {
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  background: #fffef2;
+  border-radius: 50%;
+  transition: transform .2s;
+}
+.verdant-world .auto-toggle[aria-pressed=false] .toggle-track {
+  background: #d5dccb;
+}
+.verdant-world .auto-toggle[aria-pressed=false] .toggle-track>span {
+  transform: translateX(-11px);
+}
+.verdant-world .timeline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0 8px;
+}
+.verdant-world .timeline>span {
+  font: 8px/1 monospace;
+  color: #a0ac95;
+}
+.verdant-world input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  background: linear-gradient(90deg,#8d9caf 0%,#d8baa5 24%,#d8dbae 48%,#d9b696 76%,#8b96a6 100%);
+  height: 5px;
+  border-radius: 6px;
+  margin: 7px 0;
+}
+.verdant-world input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fcfcef;
+  border: 3px solid #78926d;
+  box-shadow: 0 1px 3px #3e67452b;
+}
+.verdant-world input[type=range]::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fcfcef;
+  border: 3px solid #78926d;
+}
+.verdant-world .time-presets {
+  display: flex;
+  gap: 5px;
+  justify-content: space-between;
+}
+.verdant-world .time-presets button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 9px;
+  color: #929e86;
+  flex: 1;
+}
+.verdant-world .time-presets button svg {
+  width: 14px;
+  height: 14px;
+}
+.verdant-world .time-presets button.active {
+  background: #e7ebd9;
+  color: #667b55;
+}
+.verdant-world .time-presets button:hover {
+  background: #e7ebd9;
+}
+.verdant-world .map-card {
+  position: absolute;
+  right: 30px;
+  bottom: 49px;
+  width: 193px;
+  padding: 12px 14px;
+}
+.verdant-world .map-card .section-heading {
+  font-size: 10px;
+  letter-spacing: .7px;
+}
+.verdant-world .map-card .icon-button {
+  width: 25px;
+  height: 25px;
+}
+.verdant-world .map-card .icon-button svg {
+  width: 14px;
+  height: 14px;
+}
+.verdant-world .map-wrap {
+  position: relative;
+  margin: 2px 0 -2px;
+}
+.verdant-world .map-wrap canvas {
+  width: 100%;
+  height: 118px;
+  display: block;
+}
+.verdant-world .map-north {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  font: 8px/1 monospace;
+  color: #98a78c;
+}
+.verdant-world .map-legend {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 8px;
+  color: #93a288;
+}
+.verdant-world .map-legend>span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.verdant-world .map-legend i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.verdant-world .orange {
+  background: #c69a58;
+}
+.verdant-world .green-dot {
+  background: #5f8a73;
+}
+.verdant-world #verdant-coordinates {
+  margin-left: auto;
+  font-family: monospace;
+  font-size: 8px;
+}
+.verdant-world .scene-footer {
+  position: absolute;
+  bottom: 18px;
+  left: 34px;
+  right: 34px;
+  display: flex;
+  justify-content: space-between;
+  color: #74927f;
+  font-size: 8px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+.verdant-world .scene-footer>span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.verdant-world .scene-footer i {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background: #81a28b;
+  border-radius: 50%;
+}
+.verdant-world #verdant-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+.verdant-world .name-label {
+  position: absolute;
+  transform: translate(-50%,-100%);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #fffdf5b3;
+  background: #fcfdf0e8;
+  backdrop-filter: blur(6px);
+  border-radius: 8px;
+  padding: 7px 10px;
+  box-shadow: 0 4px 12px #3c5b3e12;
+  white-space: nowrap;
+  color: #4d6d55;
+  font-size: 10px;
+  transition: background .2s;
+}
+.verdant-world .name-label::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #fcfdf0e8;
+  z-index: -1;
+}
+.verdant-world .name-label:hover {
+  background: #fffef5;
+}
+.verdant-world .name-label>i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: #8ca277;
+  border-radius: 50%;
+}
+.verdant-world .name-label.player {
+  color: #967b49;
+  background: #fff7e3e8;
+  border-color: #fff4d8;
+}
+.verdant-world .name-label.player>i {
+  background: #cea366;
+}
+.verdant-world .name-label.player::after {
+  background: #fff7e3e8;
+}
+.verdant-world .name-label .label-action {
+  font-size: 8px;
+  color: #9baa90;
+  padding-left: 6px;
+  border-left: 1px solid #d5dfca;
+}
+.verdant-world .name-label.selected {
+  border-color: #a8bc91;
+  box-shadow: 0 0 0 3px #d8e8c84d;
+}
+.verdant-world .toast {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  top: 100px;
+  transform: translate(-50%,-10px);
+  padding: 10px 18px;
+  background: #3f6255eb;
+  color: #f6f7e5;
+  border-radius: 11px;
+  box-shadow: 0 8px 22px #3049381a;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s,transform .2s;
+  font-size: 11px;
+  max-width: 90%;
+  text-align: center;
+}
+.verdant-world .toast.show {
+  opacity: 1;
+  transform: translate(-50%,0);
+}
+.verdant-world .mobile-pad {
+  display: none;
+}
+.verdant-world dialog {
+  padding: 35px 38px;
+  border: 1px solid #fffdf5;
+  background: #f6f8ed;
+  color: var(--verdant-ink);
+  border-radius: 23px;
+  max-width: 490px;
+  width: calc(100% - 32px);
+  box-shadow: 0 25px 100px #233f3940;
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+}
+.verdant-world dialog::backdrop {
+  background: #244b4245;
+  backdrop-filter: blur(7px);
+}
+.verdant-world .modal-close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+.verdant-world .help-leaf {
+  background: #e6ecda;
+  color: #6c8a60;
+  border-radius: 14px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+}
+.verdant-world .help-leaf svg {
+  width: 25px;
+  height: 25px;
+}
+.verdant-world dialog h2 {
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin: 13px 0 8px;
+}
+.verdant-world .help-intro {
+  font-size: 11px;
+  color: #8b9d82;
+  line-height: 1.8;
+}
+.verdant-world .help-rows {
+  margin: 23px 0;
+}
+.verdant-world .help-rows>div {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--verdant-line);
+}
+.verdant-world .help-rows>div>span {
+  width: 105px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.verdant-world .help-rows svg {
+  width: 19px;
+  height: 19px;
+  margin-right: 4px;
+}
+.verdant-world .help-rows p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #7d9173;
+  margin: 0;
+}
+.verdant-world .help-rows p kbd {
+  height: 17px;
+  min-width: 20px;
+  font-size: 9px;
+  vertical-align: middle;
+}
+.verdant-world .help-note {
+  font-size: 9px;
+  color: #9baa8f;
+  line-height: 1.9;
+}
+.verdant-world .primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 20px;
+  background: #466d55;
+  border-radius: 10px;
+  color: #fafae9;
+  font-size: 12px;
+  margin-top: 20px;
+}
+.verdant-world .primary-button:hover {
+  background: #345b43;
+}
+.verdant-world .primary-button svg {
+  width: 17px;
+  height: 17px;
+}
+.verdant-world .loading {
+  position: absolute;
+  inset: 0;
+  background: #edf1e3;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #587354;
+  transition: opacity .45s;
+}
+.verdant-world .loading-leaf {
+  width: 67px;
+  height: 67px;
+  background: #e1e8d4;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+}
+.verdant-world .loading-leaf svg {
+  width: 35px;
+  height: 35px;
+}
+.verdant-world .loading strong {
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: 7px;
+  margin-left: 7px;
+}
+.verdant-world .loading>span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #91a081;
+  margin-top: 13px;
+}
+.verdant-world .loading-line {
+  width: 100px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg,#c7d6b6,#6e9569,#c7d6b6);
+  background-size: 200%;
+  animation: verdant-load 1.2s infinite;
+  margin-top: 25px;
+}
+.verdant-world .loading.done {
+  opacity: 0;
+  pointer-events: none;
+}
+.verdant-world .error-screen {
+  position: absolute;
+  z-index: 110;
+  inset: 0;
+  background: #eff3e6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  text-align: center;
+}
+.verdant-world .error-screen>svg {
+  width: 50px;
+  height: 50px;
+}
+.verdant-world .error-screen h3 {
+  font-size: 24px;
+  font-weight: 500;
+}
+.verdant-world .error-screen p {
+  max-width: 480px;
+  line-height: 1.9;
+  color: #7c9072;
+  font-size: 13px;
+}
+.verdant-world .error-screen .primary-button {
+  width: 180px;
+}
+.verdant-world .error-screen details {
+  margin-top: 25px;
+  max-width: 700px;
+  font-size: 11px;
+  color: #889d7a;
+}
+.verdant-world .error-screen pre {
+  max-width: 100%;
+  overflow: auto;
+  text-align: left;
+  font-size: 10px;
+}
+.verdant-world .noscript {
+  position: absolute;
+  z-index: 200;
+  inset: 0;
+  background: #eff3e6;
+  display: grid;
+  place-items: center;
+  color: #466d55;
+  padding: 30px;
+}
+.verdant-world.dialogue-open .map-card {
+  opacity: 0;
+  pointer-events: none;
+}
+.verdant-world.dialogue-open .residents {
+  display: none;
+}
+.verdant-world.dialogue-open .intro {
+  opacity: .6;
+}
+.verdant-world .name-label[hidden] {
+  display: none !important;
+}
+@keyframes verdant-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes verdant-load {
+  from {
+    background-position: 200%;
+  }
+  to {
+    background-position: 0;
+  }
+}
+@container verdant (min-width:1600px) {
+  .verdant-world .intro {
+    top: 160px;
+    left: 50px;
+  }
+  .verdant-world .intro h3 {
+    font-size: 36px;
+  }
+  .verdant-world .residents {
+    width: 240px;
+  }
+  .verdant-world .controls-card {
+    width: 235px;
+  }
+  .verdant-world .time-card {
+    width: 430px;
+  }
+  .verdant-world .dialogue {
+    width: 345px;
+  }
+  .verdant-world .map-card {
+    width: 210px;
+  }
+}
+@container verdant (max-width:1100px) {
+  .verdant-world .brand-text strong span {
+    display: none;
+  }
+  .verdant-world .live-pill {
+    display: none;
+  }
+  .verdant-world .intro {
+    left: 27px;
+    top: 120px;
+  }
+  .verdant-world .intro h3 {
+    font-size: 26px;
+  }
+  .verdant-world .intro p {
+    max-width: 150px;
+    line-height: 1.9;
+  }
+  .verdant-world .residents {
+    width: 190px;
+    right: 22px;
+    padding: 16px;
+  }
+  .verdant-world .topbar {
+    left: 22px;
+    right: 22px;
+  }
+  .verdant-world .controls-card {
+    left: 22px;
+    width: 192px;
+    padding: 14px;
+  }
+  .verdant-world .keyboard-guide {
+    gap: 15px;
+  }
+  .verdant-world .map-card {
+    right: 22px;
+    width: 168px;
+  }
+  .verdant-world .time-card {
+    width: 350px;
+  }
+  .verdant-world .time-presets button {
+    padding: 7px 8px;
+  }
+  .verdant-world .dialogue {
+    right: 22px;
+    width: 300px;
+  }
+  .verdant-world .camera-tabs button {
+    padding: 10px 12px;
+  }
+  .verdant-world .header-tools {
+    gap: 6px;
+  }
+  .verdant-world .intro .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .verdant-world .intro .line {
+    width: 15px;
+  }
+}
+@container verdant (max-width:850px) {
+  .verdant-world .intro {
+    top: 115px;
+  }
+  .verdant-world .intro h3 {
+    font-size: 23px;
+  }
+  .verdant-world .intro .eyebrow {
+    display: none;
+  }
+  .verdant-world .intro p {
+    font-size: 10px;
+  }
+  .verdant-world .place-tag {
+    margin-top: 15px;
+    font-size: 9px;
+  }
+  .verdant-world .residents {
+    width: 165px;
+    top: 115px;
+  }
+  .verdant-world .resident-hint {
+    font-size: 8px;
+    line-height: 1.7;
+  }
+  .verdant-world .resident {
+    gap: 7px;
+  }
+  .verdant-world .avatar.small {
+    width: 32px;
+    height: 37px;
+  }
+  .verdant-world .controls-card {
+    width: 176px;
+    padding: 13px;
+  }
+  .verdant-world .keyboard-guide {
+    gap: 11px;
+  }
+  .verdant-world .controls-header small {
+    font-size: 7px;
+  }
+  .verdant-world .time-card {
+    width: 322px;
+    padding: 14px;
+  }
+  .verdant-world .map-card {
+    width: 140px;
+    padding: 9px;
+  }
+  .verdant-world .map-wrap canvas {
+    height: 97px;
+  }
+  .verdant-world .map-legend {
+    gap: 6px;
+  }
+  .verdant-world .map-legend #verdant-coordinates {
+    font-size: 7px;
+  }
+  .verdant-world .time-presets button {
+    font-size: 8px;
+    padding: 7px 5px;
+  }
+  .verdant-world .time-title {
+    gap: 5px;
+    font-size: 9px;
+  }
+  .verdant-world .time-title strong {
+    font-size: 16px;
+  }
+}
+@container verdant (max-width:700px) {
+  .verdant-world .topbar {
+    top: 14px;
+    left: 17px;
+    right: 17px;
+    height: 44px;
+  }
+  .verdant-world .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px 12px 12px 4px;
+  }
+  .verdant-world .brand-mark svg {
+    width: 22px;
+    height: 22px;
+  }
+  .verdant-world .brand {
+    gap: 8px;
+  }
+  .verdant-world .brand-text strong {
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+  .verdant-world .brand-text small {
+    display: none;
+  }
+  .verdant-world .header-tools>.icon-button {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+  }
+  .verdant-world .header-tools {
+    gap: 5px;
+  }
+  .verdant-world .fullscreen-button {
+    display: none !important;
+  }
+  .verdant-world .camera-tabs {
+    top: 63px;
+    padding: 4px;
+    border-radius: 12px;
+  }
+  .verdant-world .camera-tabs button {
+    padding: 8px 13px;
+    font-size: 10px;
+    border-radius: 8px;
+  }
+  .verdant-world .camera-tabs button svg {
+    width: 15px;
+    height: 15px;
+  }
+  .verdant-world .intro {
+    top: 122px;
+    left: 20px;
+  }
+  .verdant-world .intro h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    letter-spacing: 2px;
+    margin: 0;
+  }
+  .verdant-world .intro p {
+    display: none;
+  }
+  .verdant-world .place-tag {
+    font-size: 8px;
+    margin-top: 12px;
+  }
+  .verdant-world .intro h3 br {
+    display: none;
+  }
+  .verdant-world .residents,
+  .verdant-world .controls-card,
+  .verdant-world .map-card {
+    display: none;
+  }
+  .verdant-world .time-card {
+    bottom: 23px;
+    width: calc(100% - 32px);
+    max-width: 380px;
+    padding: 13px 15px 10px;
+    border-radius: 16px;
+  }
+  .verdant-world .timeline {
+    margin: 8px 0 5px;
+  }
+  .verdant-world .time-presets button {
+    font-size: 9px;
+  }
+  .verdant-world .time-title strong {
+    font-size: 17px;
+  }
+  .verdant-world .scene-footer {
+    bottom: 6px;
+    left: 20px;
+    right: 20px;
+    font-size: 7px;
+    letter-spacing: .5px;
+  }
+  .verdant-world .scene-footer>span:last-child {
+    display: none;
+  }
+  .verdant-world .mobile-pad {
+    display: grid;
+    grid-template-columns: 37px 37px 37px;
+    grid-template-rows: 37px 37px 37px;
+    gap: 4px;
+    position: absolute;
+    bottom: 164px;
+    left: 21px;
+    z-index: 21;
+    touch-action: none;
+  }
+  .verdant-world .mobile-pad button {
+    display: grid;
+    place-items: center;
+    background: #f8faedc7;
+    border: 1px solid #fffff1a8;
+    color: #6d8463;
+    border-radius: 11px;
+    font-size: 18px;
+    backdrop-filter: blur(10px);
+    user-select: none;
+    touch-action: none;
+  }
+  .verdant-world .mobile-pad button:active,
+  .verdant-world .mobile-pad button.pressed {
+    background: #73936d;
+    color: #fff;
+  }
+  .verdant-world .pad-up {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .verdant-world .pad-left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .verdant-world .pad-center {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .verdant-world .pad-center svg {
+    width: 15px;
+    height: 15px;
+  }
+  .verdant-world .pad-right {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .verdant-world .pad-down {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .verdant-world .dialogue {
+    right: 16px;
+    top: 118px;
+    bottom: auto;
+    width: min(310px,calc(100% - 32px));
+    max-height: calc(100% - 270px);
+    padding: 13px 16px;
+    z-index: 26;
+    border-radius: 16px;
+  }
+  .verdant-world .dialogue-top {
+    margin-bottom: 8px;
+  }
+  .verdant-world .profile {
+    gap: 11px;
+  }
+  .verdant-world .avatar.large {
+    width: 46px;
+    height: 50px;
+    border-radius: 11px;
+  }
+  .verdant-world .profile h2 {
+    font-size: 19px;
+    margin-bottom: 3px;
+  }
+  .verdant-world .profile p {
+    font-size: 9px;
+    margin-bottom: 5px;
+  }
+  .verdant-world .online {
+    font-size: 8px;
+  }
+  .verdant-world .dialogue-divider {
+    margin: 11px 0;
+  }
+  .verdant-world .chat-log {
+    max-height: 165px;
+    min-height: 60px;
+  }
+  .verdant-world .chat-bubble {
+    padding: 9px 11px;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+  .verdant-world .chat-options {
+    margin: 9px 0;
+    gap: 5px;
+  }
+  .verdant-world .chat-options button {
+    font-size: 9px;
+    padding: 6px 8px;
+  }
+  .verdant-world .dialogue-footer {
+    font-size: 7px;
+    margin-top: 8px;
+  }
+  .verdant-world.dialogue-open .intro {
+    display: none;
+  }
+  .verdant-world.dialogue-open .mobile-pad {
+    opacity: .85;
+  }
+  .verdant-world .toast {
+    top: 108px;
+    font-size: 10px;
+    width: max-content;
+    max-width: calc(100% - 32px);
+  }
+  .verdant-world .name-label {
+    font-size: 9px;
+    padding: 6px 8px;
+  }
+  .verdant-world .name-label .label-action {
+    display: none;
+  }
+  .verdant-world dialog {
+    padding: 25px;
+  }
+  .verdant-world .help-rows>div {
+    gap: 12px;
+  }
+  .verdant-world .help-rows>div>span {
+    width: 93px;
+    font-size: 10px;
+  }
+  .verdant-world .help-rows p {
+    font-size: 10px;
+  }
+}
+@container verdant (max-height:650px) and (min-width:701px) {
+  .verdant-world .intro {
+    top: 104px;
+  }
+  .verdant-world .intro h3 {
+    font-size: 23px;
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+  .verdant-world .intro p,
+  .verdant-world .place-tag {
+    display: none;
+  }
+  .verdant-world .controls-card {
+    bottom: 35px;
+    padding: 12px;
+  }
+  .verdant-world .controls-header {
+    display: none;
+  }
+  .verdant-world .keyboard-guide {
+    margin: 0 0 8px;
+  }
+  .verdant-world .time-card {
+    bottom: 35px;
+  }
+  .verdant-world .map-card {
+    bottom: 35px;
+  }
+  .verdant-world .scene-footer {
+    bottom: 11px;
+  }
+  .verdant-world .residents {
+    top: 102px;
+  }
+  .verdant-world .dialogue {
+    top: 100px;
+    max-height: calc(100% - 137px);
+    padding: 13px 17px;
+  }
+  .verdant-world .dialogue-top {
+    margin-bottom: 7px;
+  }
+  .verdant-world .avatar.large {
+    height: 52px;
+    width: 48px;
+  }
+  .verdant-world .profile h2 {
+    font-size: 20px;
+  }
+  .verdant-world .dialogue-divider {
+    margin: 10px 0;
+  }
+  .verdant-world .chat-log {
+    max-height: 120px;
+  }
+  .verdant-world .chat-options {
+    margin: 9px 0;
+  }
+  .verdant-world .dialogue-footer {
+    margin-top: 9px;
+  }
+  .verdant-world .profile p {
+    margin-bottom: 4px;
+  }
+  .verdant-world .online {
+    font-size: 8px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .verdant-world *,
+  .verdant-world *::before,
+  .verdant-world *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.verdant-world[data-phase=night] .brand-text,
+.verdant-world[data-phase=night] .intro {
+  color: #e7efdf;
+}
+.verdant-world[data-phase=night] .brand-text small,
+.verdant-world[data-phase=night] .intro p,
+.verdant-world[data-phase=night] .intro .eyebrow,
+.verdant-world[data-phase=night] .place-tag,
+.verdant-world[data-phase=night] .live-pill,
+.verdant-world[data-phase=night] .scene-footer {
+  color: #bdcec3;
+}
+.verdant-world[data-phase=night] .intro .line {
+  background: #aabfb1;
+}
+.verdant-world[data-phase=night] .live-dot {
+  background: #c6d7a9;
+}
+
+/* Replace the original full-page viewport with an inline, sized container. */
+.verdant-world {
+  position: relative;
+  isolation: isolate;
+  container-name: verdant;
+  container-type: size;
+  display: block;
+  width: 100%;
+  height: clamp(640px, 78svh, 820px);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(63, 91, 68, 0.16);
+  border-radius: 24px;
+  box-shadow: 0 18px 50px rgba(55, 82, 64, 0.10);
+}
+.verdant-world:fullscreen {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+.verdant-world:fullscreen::backdrop {
+  background: #cbded2;
+}
+.verdant-world #verdant-scene:focus-visible {
+  outline: 3px solid #daaa63;
+  outline-offset: -4px;
+}
+.verdant-world .error-screen {
+  padding: 30px;
+}
+.verdant-world .error-screen h3 {
+  margin: 20px 0 12px;
+}
+.verdant-world .error-screen details {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 700px) {
+  .verdant-world {
+    height: 720px;
+    border-radius: 20px;
+  }
+}
