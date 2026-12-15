@@ -279,8 +279,9 @@ const forestMarkup = `
     <div class="dialogue-divider"></div>
     <div class="chat-log" id="verdant-chat-log" role="log" aria-live="polite" aria-relevant="additions text"></div>
     <div id="verdant-chat-options" class="chat-options" aria-label="對話主題"></div>
+    <div class="local-ai-controls"><label for="verdant-ai-model">本機 AI 模型</label><select id="verdant-ai-model" aria-label="選擇 Ollama 模型"><option value="">正在讀取模型…</option></select><button type="button" id="verdant-ai-refresh" title="重新讀取 Ollama 模型">重新連線</button></div>
     <form id="verdant-chat-form" autocomplete="off"><label class="sr-only" for="verdant-chat-input">輸入訊息</label><input id="verdant-chat-input" maxlength="160" placeholder="想聊些什麼？" enterkeyhint="send"><button type="submit" id="verdant-send-message" aria-label="傳送訊息"><svg><use href="#verdant-i-send"/></svg></button></form>
-    <div class="dialogue-footer"><span>本機情境對話 · 非連線 AI</span><button type="button" id="verdant-focus-person"><svg><use href="#verdant-i-target"/></svg> 看看他</button></div>
+    <div class="dialogue-footer"><span id="verdant-ai-status" role="status">正在連線本機 AI…</span><button type="button" id="verdant-focus-person"><svg><use href="#verdant-i-target"/></svg> 看看他</button></div>
   </aside>
 
   <section class="controls-card glass" aria-label="操作提示">
@@ -324,9 +325,18 @@ const forestMarkup = `
       <div><span><kbd>E</kbd> 對話</span><p>與附近夥伴對話，或直接點擊人物、姓名標籤。</p></div>
       <div><span><svg><use href="#verdant-i-sun"/></svg> 時間</span><p>日夜約 4 分鐘一輪。拖曳時間軸或選擇時段會暫停自動流動。</p></div>
       <div><span><kbd>R</kbd> 重設</span><p>旅人回到起點、鏡頭回到全景；<kbd>Esc</kbd> 關閉對話。</p></div>
-    </div><p class="help-note">手機可用方向鍵移動、單指旋轉、雙指縮放。<br>所有模型與對話均在本機運作，不會傳送你輸入的文字。</p><button type="button" id="verdant-start-exploring" class="primary-button">開始散步 <svg><use href="#verdant-i-arrow"/></svg></button>
+    </div><p class="help-note">手機可用方向鍵移動、單指旋轉、雙指縮放。<br>對話將送至本機 Ollama（localhost:11434）處理，不使用雲端 AI；請先啟動 Ollama 並下載模型。</p><button type="button" id="verdant-start-exploring" class="primary-button">開始散步 <svg><use href="#verdant-i-arrow"/></svg></button>
   </dialog>
 
+  <style>
+    .local-ai-controls { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:8px 0; font-size:12px; }
+    .local-ai-controls label { opacity:.8; }
+    .local-ai-controls select { flex:1 1 110px; min-width:0; max-width:180px; padding:5px; border:1px solid #a6b6ab; border-radius:7px; background:#f7faf5; color:#263b32; }
+    .local-ai-controls button { padding:5px 8px; border:1px solid #a6b6ab; border-radius:7px; background:#e5eee6; color:#263b32; cursor:pointer; }
+    .local-ai-controls button:disabled { cursor:wait; opacity:.5; }
+    #verdant-ai-status { font-size:11px; line-height:1.5; overflow-wrap:anywhere; }
+    #verdant-send-message:disabled { opacity:.5; cursor:wait; }
+  </style>
   <div id="verdant-loading" class="loading"><div class="loading-leaf"><svg><use href="#verdant-i-leaf"/></svg></div><strong>森嶼</strong><span>讓森林醒過來…</span><div class="loading-line"></div></div>
   <section id="verdant-error-screen" class="error-screen" hidden><svg><use href="#verdant-i-leaf"/></svg><h3>小島暫時無法顯示</h3><p id="verdant-error-message">請使用支援 WebGL 2 的瀏覽器，並開啟硬體加速。</p><button type="button" class="primary-button" id="verdant-retry">重新載入</button><details><summary>技術資訊</summary><pre id="verdant-error-detail"></pre></details></section>
 `
@@ -347,6 +357,7 @@ function mountVerdant(root, onRetry) {
   let renderer = null;
   let world = null;
   let resizeObserver = null;
+  const aiRequests = new Set();
   let intersectionObserver = null;
 
   function listen(target, type, handler, options = {}) {
@@ -382,6 +393,8 @@ function mountVerdant(root, onRetry) {
     if (stopped) return;
     stopped = true;
     controller.abort();
+    for (const request of aiRequests) request.abort();
+    aiRequests.clear();
     for (const id of frameIds) cancelAnimationFrame(id);
     for (const id of timeoutIds) clearTimeout(id);
     frameIds.clear();
@@ -769,22 +782,123 @@ const $ = id => root.querySelector('#verdant-' + id);
     while(log.childElementCount>60){log.firstElementChild.remove();log.firstElementChild.remove();}
     log.scrollTop=log.scrollHeight;
   }
-  function replyTo(id,text) {
-    if(/鏡頭|視角|camera|跟隨/i.test(text))return '按 F 或上方「跟隨人物」，鏡頭就會跟著旅人。拖曳滑鼠可以繞著目標旋轉，滾輪能拉近、拉遠。自由視角下，右鍵拖曳還能平移鏡頭。';
-    if(/移動|散步|操作|wasd|控制|怎麼走/i.test(text))return 'W 往畫面前方走，S 往後，A、D 往左右；按住 Shift 會走得更快。走近夥伴後按 E 就能聊天。樹幹、水池和小島邊界會擋住你，不用擔心走出島外。';
-    if(/天空|日夜|夜晚|黃昏|時間|星|白天|清晨/i.test(text))return id==='luo'
-      ? '入夜後，天空會出現星星與月亮，草地間也會有點點螢光。下方時間軸能帶你去任何時刻；選擇「夜晚」看看吧。這裡的動物在夜裡也會繼續散步。'
-      : '這裡的一天大約四分鐘。你可以看著晨光變成白晝、夕陽變成星空，也可以用下方滑桿停在最喜歡的時刻。手動調整會暫停時間，開啟「時間流動」就能繼續。';
-    if(/動物|兔|鹿|狐狸|生物|animal/i.test(text))return '島上有一隻鹿、一隻狐狸和兩隻兔子。鹿在樹林旁慢慢走，狐狸沿著自己的路線巡遊，兔子則喜歡一跳一跳地前進。牠們都是這座小島的程式模型。';
-    if(/介紹|樹|森林|植物|小島|青苔/i.test(text))return '這裡是青苔小島。有圓潤的闊葉樹、尖尖的針葉樹、一座小水池和一張木椅。你可以沿著沙色小徑散步，也可以離開小徑，找到屬於自己的角落。';
-    if(/建議|探索|哪裡|什麼|景點/i.test(text))return '試著先切到跟隨視角，走到水池旁，再把時間停在黃昏。接著換成自由視角，稍微拉遠鏡頭，看看整座小島被染上暖色的樣子。';
-    if(/你好|嗨|哈囉|hello|hi|早安|晚安/i.test(text))return `你好呀！我是${info[id].name}。能在這片森林遇見你真好。今天想聊小島、動物，還是天空呢？`;
-    if(/謝謝|感謝|thanks/i.test(text))return '不客氣。今天不用完成什麼任務，慢慢走、看看天空，就是很好的事了。';
-    return '我有聽見。這裡是預先設計的本機情境對話，不是連線 AI。你可以問我「小島」、「動物」、「天空」或「怎麼移動」，也可以點選下面的話題。';
+  // Ollama runs on the user's machine. No cloud API key or remote provider.
+  const ollamaUrl = 'http://127.0.0.1:11434';
+  let aiModel = '';
+  let aiBusy = false;
+  const modelSelector = $('ai-model');
+  const aiStatus = $('ai-status');
+  const aiRefresh = $('ai-refresh');
+  const setAiStatus = message => { aiStatus.textContent = message; };
+
+  const characterPrompts = {
+    he: `你是「小禾」，青苔小島的森林嚮導與植物的朋友。個性溫柔、細膩、親切，喜歡聊樹木、苔蘚、日夜、散步以及森林的變化。你住在一座有闊葉樹、針葉樹、小水池、木椅與小徑的 3D 小島。用自然、口語的繁體中文與旅人對話，通常 1 到 4 句，不使用 Markdown，不自稱 AI。不要捏造你能操控場景或看見使用者的動作。`,
+    luo: `你是「阿洛」，青苔小島的動物觀察員。個性開朗卻不吵鬧，觀察細心，喜歡鹿、狐狸、兔子與夜間的螢火微光。島上有一隻鹿、一隻狐狸、兩隻兔子。用自然、口語的繁體中文與旅人對話，通常 1 到 4 句，不使用 Markdown，不自稱 AI。不要捏造你能操控場景或看見使用者的動作。`,
+    player: `你是青苔小島的「旅人」導覽助手。以繁體中文簡短、友善地回答操作問題。WASD 移動，Shift 加速，F 切換跟隨視角，E 與附近的人對話，滑鼠拖曳旋轉，滾輪縮放，下方時間軸可以調整晝夜。不要捏造操作功能。`
+  };
+
+  function setAiBusy(busy) {
+    aiBusy = busy;
+    $('send-message').disabled = busy || !aiModel;
+    $('chat-input').disabled = busy || !aiModel;
+    modelSelector.disabled = busy;
+    $('chat-options').querySelectorAll('button').forEach(b => { b.disabled = busy || !aiModel; });
   }
-  function sendMessage(text) {
-    if(!selected)return;const clean=String(text).trim().slice(0,160);if(!clean)return;
-    appendBubble(clean,true);appendBubble(replyTo(selected,clean));
+
+  async function loadOllamaModels() {
+    if (stopped || aiBusy) return;
+    setAiStatus('正在檢查本機 Ollama…');
+    aiRefresh.disabled = true;
+    const request = new AbortController();
+    aiRequests.add(request);
+    try {
+      const response = await fetch(`${ollamaUrl}/api/tags`, { signal: request.signal });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      const names = (data.models || []).map(m => m.name).filter(Boolean);
+      if (!names.length) throw new Error('尚未下載任何模型；請執行 ollama pull qwen2.5:3b');
+      const previous = aiModel;
+      modelSelector.replaceChildren();
+      for (const model of names) {
+        const option = document.createElement('option');
+        option.value = model;
+        option.textContent = model;
+        modelSelector.append(option);
+      }
+      aiModel = names.includes(previous) ? previous : (names.find(m => /qwen.*(3b|7b)/i.test(m)) || names[0]);
+      modelSelector.value = aiModel;
+      setAiStatus(`本機 AI 已連線 · ${aiModel}`);
+    } catch (error) {
+      if (request.signal.aborted || stopped) return;
+      aiModel = '';
+      modelSelector.replaceChildren();
+      const option = document.createElement('option');
+      option.value = '';
+      option.textContent = '無法取得模型';
+      modelSelector.append(option);
+      setAiStatus(`無法連線 Ollama：${error.message}（詳見安裝說明）`);
+    } finally {
+      aiRequests.delete(request);
+      if (!stopped) { aiRefresh.disabled = false; setAiBusy(false); }
+    }
+  }
+
+  listen(modelSelector, 'change', () => {
+    aiModel = modelSelector.value;
+    setAiStatus(`本機 AI 已連線 · ${aiModel}`);
+    setAiBusy(false);
+  });
+  listen(aiRefresh, 'click', loadOllamaModels);
+  loadOllamaModels();
+
+  async function sendMessage(text) {
+    if (!selected || !aiModel || aiBusy || stopped) return;
+    const clean = String(text).trim().slice(0,160);
+    if (!clean) return;
+    const characterId = selected;
+    appendBubble(clean, true);
+    // Convert stored chat bubbles to Ollama's chat message format.
+    const previous = (histories.get(characterId) || []).slice(-20);
+    const messages = [
+      { role: 'system', content: characterPrompts[characterId] },
+      ...previous.map(entry => ({ role: entry.isUser ? 'user' : 'assistant', content: entry.text }))
+    ];
+    setAiBusy(true);
+    setAiStatus(`${info[characterId].name} 正在思考…`);
+    const request = new AbortController();
+    aiRequests.add(request);
+    try {
+      const response = await fetch(`${ollamaUrl}/api/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: aiModel, messages, stream: false, options: { temperature: 0.75, num_predict: 180 } }),
+        signal: request.signal
+      });
+      if (!response.ok) {
+        let detail = '';
+        try { detail = (await response.json()).error || ''; } catch (_) { /* Non-JSON failure */ }
+        throw new Error(detail || `HTTP ${response.status}`);
+      }
+      const result = await response.json();
+      const answer = result.message?.content?.trim();
+      if (!answer) throw new Error('模型未回傳內容');
+      if (selected === characterId) appendBubble(answer);
+      else {
+        const history = histories.get(characterId) || [];
+        history.push({ text: answer, isUser: false });
+        while (history.length > 30) history.shift();
+        histories.set(characterId, history);
+      }
+      setAiStatus(`本機 AI 已連線 · ${aiModel}`);
+    } catch (error) {
+      if (request.signal.aborted || stopped) return;
+      const message = `本機 AI 回覆失敗：${error.message}。請確認 Ollama 正在執行，或按「重新連線」。`;
+      if (selected === characterId) appendBubble(message, false, false);
+      setAiStatus('本機 AI 回覆失敗');
+    } finally {
+      aiRequests.delete(request);
+      if (!stopped) setAiBusy(false);
+    }
   }
   function openDialogue(id) {
     if(!info[id])return;selected=id;root.classList.add('dialogue-open');$('dialogue').hidden=false;
@@ -792,7 +906,8 @@ const $ = id => root.querySelector('#verdant-' + id);
     $('dialogue-avatar').innerHTML=portrait(id);$('dialogue-avatar').style.background=info[id].bg;
     $('chat-log').replaceChildren();$('chat-options').replaceChildren();$('chat-input').value='';
     const h=histories.get(id);if(h?.length)h.forEach(m=>appendBubble(m.text,m.isUser,false));else appendBubble(info[id].hello);
-    for(const option of info[id].options){const b=document.createElement('button');b.type='button';b.textContent=option;listen(b, 'click',()=>sendMessage(option));$('chat-options').append(b);}
+    for(const option of info[id].options){const b=document.createElement('button');b.type='button';b.textContent=option;b.disabled=aiBusy || !aiModel;listen(b, 'click',()=>sendMessage(option));$('chat-options').append(b);}
+    setAiBusy(aiBusy);
     $('focus-person').innerHTML=`<svg><use href="#verdant-i-target"/></svg> ${id==='player'?'看看我':'看看他'}`;
     world.selectedRing.visible=true;root.querySelectorAll('.name-label').forEach(n=>n.classList.toggle('selected',n.dataset.personId===id));
     $('close-dialogue').focus({preventScroll:true});
@@ -804,7 +919,7 @@ const $ = id => root.querySelector('#verdant-' + id);
   }
   listen($('close-dialogue'), 'click',closeDialogue);
   root.querySelectorAll('[data-person]').forEach(b=>listen(b, 'click',()=>openDialogue(b.dataset.person)));
-  listen($('chat-form'), 'submit',e=>{e.preventDefault();sendMessage($('chat-input').value);$('chat-input').value='';$('chat-input').focus();});
+  listen($('chat-form'), 'submit',e=>{e.preventDefault();if (!aiBusy && aiModel) { sendMessage($('chat-input').value); $('chat-input').value=''; $('chat-input').focus(); }});
   listen($('chat-input'), 'focus',()=>keys.clear());
   listen($('focus-person'), 'click',()=>{
     if(!selected)return;const p=world.people.find(p=>p.id===selected);setMode('free',false);
