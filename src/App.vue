@@ -1131,7 +1131,7 @@ const $ = id => root.querySelector('#verdant-' + id);
             :content="project.content"
             :tag="project.tag"
           />
-        </div>
+        </div> 
       </div>
     </section>
 
