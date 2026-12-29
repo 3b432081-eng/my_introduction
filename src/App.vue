@@ -15,15 +15,15 @@ const projects = [
   },
   {
     id: 2,
-    tag: '',
-    title: '無',
-    content: ''
+    tag: 'JavaScript / 即時資料',
+    title: 'YouBike 即時車位查詢',
+    content: '串接臺中市政府開放資料，可搜尋站點、排序與篩選有車可借的站點，並顯示更新時間與資料來源。'
   },
   {
     id: 3,
-    tag: '',
-    title: '無',
-    content: ''
+    tag: '3D 互動展示',
+    title: '森嶼 3D 森林小世界',
+    content: '可互動的 3D 森林小島，支援 WASD 移動、拖曳旋轉鏡頭、縮放與全螢幕，呈現沉浸式場景與操作介面。'
   }
 ]
 
@@ -1044,6 +1044,7 @@ const $ = id => root.querySelector('#verdant-' + id);
           <li><a href="#about">關於我</a></li>
           <li><a href="#projects">我的作品</a></li>
           <li><a href="#youbike">YouBike</a></li>
+          <li><a href="#forest">森嶼</a></li>
           <li><a href="#contact">聯絡我</a></li>
         </ul>
       </nav>
@@ -1057,6 +1058,7 @@ const $ = id => root.querySelector('#verdant-' + id);
         <span class="eyebrow">自我介紹網頁</span>
 
         <h1>我是 <span class="accent">梁家豪</span></h1>
+        <p class="hero-subtitle">勤益科技大學｜資訊管理系</p>
 
         <p>
           我是一位對科技、設計與創作充滿興趣的人。
@@ -1066,6 +1068,7 @@ const $ = id => root.querySelector('#verdant-' + id);
         </p>
 
         <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">查看作品</a>
           <a class="btn btn-secondary" href="#contact">聯絡我</a>
         </div>
       </div>
@@ -1104,16 +1107,25 @@ const $ = id => root.querySelector('#verdant-' + id);
     <section id="skills">
       <div class="container">
         <h2 class="section-title">我的技能</h2>
-        <p class="section-desc">程式設計。</p>
+        <p class="section-desc">以網頁開發與程式設計為主，並把技能實際用在下面的作品裡。</p>
 
         <div class="card">
           <h3>Skills &amp; Tools</h3>
 
           <div class="skill-list">
             <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
             <span class="skill">JavaScript</span>
+            <span class="skill">Vue 3</span>
             <span class="skill">C#</span>
           </div>
+
+          <ul class="skill-notes">
+            <li><strong>HTML／CSS：</strong>建立本站的頁面結構與版面樣式。</li>
+            <li><strong>JavaScript：</strong>用在 YouBike 即時資料串接、搜尋與篩選，以及森嶼 3D 互動。</li>
+            <li><strong>Vue 3：</strong>本站使用的前端框架，以元件方式組織頁面。</li>
+            <li><strong>C#：</strong>程式設計學習中，實作證據待補充。</li>
+          </ul>
         </div>
       </div>
     </section>
